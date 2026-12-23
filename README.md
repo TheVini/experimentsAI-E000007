@@ -16,7 +16,7 @@ This repository is one experiment of the [experimentsAI](https://github.com/TheV
 | Fields that may benefit | model compression, efficient inference |
 | Relevance at conclusion | 2.53 |
 | Relevance at last commit | 2.48 |
-| DOI (Zenodo) | pending |
+| DOI (Zenodo) | [10.5281/zenodo.25572970](https://doi.org/10.5281/zenodo.25572970) (all versions); v1.0.0: [10.5281/zenodo.25572971](https://doi.org/10.5281/zenodo.25572971) |
 <!-- END:index-row -->
 
 Author: Vinicius Gomes de Barros ([ORCID 0009-0008-5124-9603](https://orcid.org/0009-0008-5124-9603), [LinkedIn](https://www.linkedin.com/in/vinicius-g-9364885a/)).
