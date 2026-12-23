@@ -1,0 +1,128 @@
+id: E000007
+title: Ternary-weight training from scratch vs full precision on CIFAR-10
+slug: ternary-weights
+status: concluded
+derived_from: null
+techniques:
+- ternary weights
+- straight-through estimator
+- TWN
+- BitNet b1.58 absmean quantization
+references:
+- title: Li, Liu. Ternary Weight Networks (arXiv:1605.04711)
+  url: https://arxiv.org/abs/1605.04711
+  reason: TWN quantizer
+- title: Zhu et al. Trained Ternary Quantization (arXiv:1612.01064)
+  url: https://arxiv.org/abs/1612.01064
+  reason: ternary ResNets near fp on CIFAR-10 (authors' runs)
+- title: Ma et al. The Era of 1-bit LLMs (arXiv:2402.17764)
+  url: https://arxiv.org/abs/2402.17764
+  reason: absmean quantizer, BitNet b1.58
+- title: BitNet b1.58 Reloaded (arXiv:2407.09527)
+  url: https://arxiv.org/abs/2407.09527
+  reason: small-model ternary results; not read
+- title: When Are 1.58 Bits Enough? (arXiv:2411.05882)
+  url: https://arxiv.org/abs/2411.05882
+  reason: training dynamics of 1.58-bit models
+- title: Krizhevsky. Learning Multiple Layers of Features from Tiny Images (2009)
+  url: https://www.cs.toronto.edu/~kriz/cifar.html
+  reason: CIFAR-10
+pros:
+- Ternary weights cost only 0.7 pp (equivalent within 1 pp) at about 15x smaller weight storage
+- 1.5x wider ternary net beats fp by 0.5 pp at about 7x smaller storage
+cons:
+- Measurable 0.7 pp loss (d about -3)
+- Wider net trains 1.85x slower; no speed claim (no packed kernel)
+potential_benefits: Small on-device CNNs with about 15x less weight memory
+fields:
+- model compression
+- efficient inference
+conclusion: Ternary weights (TWN or absmean) lose 0.7 pp vs fp on a CIFAR-10 CNN (equivalent within 1 pp) at about 15x smaller
+  weight storage by an analytic count (no packed implementation measured); 1.5x wider ternary net gains 0.5 pp over fp
+concluded_on: '2026-12-20'
+hypothesis:
+  h1: CIFAR-10 test accuracy of the absmean-ternary CNN differs from the full-precision CNN by >= 1.0 pp (two-sided).
+  h0: '|difference| >= 1.0 pp rejected only if TOST (alpha 0.05, margin 1.0 pp) shows equivalence.'
+  preregistered_on: 2026-12-20
+findings:
+- id: F-019
+  kind: 'null'
+  statement: 'Ternary weights (BitNet absmean quantizer, STE) in 5 of 7 layers vs full precision, CIFAR-10 CNN: Δ = −0.68
+    pp (95% CI [−0.88, −0.48], n = 10 seeds per arm, d = −3.21, Holm p = 5e−6; TOST ±1 pp p = 0.0021): equivalent within 1
+    pp; TWN quantizer −0.72 pp; about 15x smaller weight storage.'
+  leads_to: []
+  contradicted_by: []
+  supersedes: []
+- id: F-020
+  kind: positive
+  statement: '1.5x wider absmean ternary CNN vs full precision: Δ = +0.51 pp (95% CI [+0.33, +0.69], d = +2.68, Holm p = 1.2e−5),
+    about 7x smaller weight storage, 1.85x training time.'
+  leads_to: []
+  contradicted_by: []
+  supersedes: []
+ers:
+  conclusion:
+    date: '2026-12-20'
+    N: 0.5
+    E: 4.0
+    R: 2.5
+    trl: 3
+    A: 3.0
+    C: 4.5
+    justification:
+      N: TWN, TTQ, BitNet b1.58 and small-scale follow-ups already report this; re-test with equal tuning. 2 web queries,
+        abstract-level.
+      E: '10 seeds per arm. Ternary absmean weights lose 0.68 pp against full precision (CI -0.88 to -0.48, d = -3.21, Holm p = 5e-6), with equivalence within 1 pp shown (TOST p = 0.0021); the 1.5x wider ternary net gains +0.51 pp (d = 2.68, Holm p = 1.2e-5). Effect sizes above 1.2 and p well below 0.001 on both contrasts; one dataset and one architecture keep it at 4.'
+      R: Code, uv.lock, public dataset, logs; not run from a fresh clone, not bit-deterministic.
+      T: 'TRL 3: experimental proof of concept, no deployed kernel.'
+      A: 15x smaller weights at -0.7 pp is useful for on-device CNNs; real speed unmeasured and method already known.
+      C: 1.58-bit models are very active.
+    search_queries:
+    - ternary weight networks training from scratch vs full precision CIFAR-10 TWN TTQ BitNet b1.58 straight-through estimator
+      comparison
+    - BitNet b1.58 ternary quantization-aware training small models vs fp16 baseline gap matched parameters study
+  last_commit:
+    date: '2026-12-22'
+    N: 0.5
+    E: 3.5
+    R: 3.0
+    trl: 3
+    A: 3.0
+    C: 4.5
+    justification:
+      N: TWN, TTQ, BitNet b1.58 and small-scale follow-ups already report this; re-test with equal tuning. 2 web queries,
+        abstract-level.
+      E: 'Rescored 2026-12-22: E re-applied from the rubric (equivalence shown scores 3; 10 seeds with d >= 1.2 and p < 0.001
+        on one data set scores 4). Value at conclusion was 4 (10 seeds, large consistent effects, TOST equivalence, widening
+        ablation; one dataset and architecture.)'
+      R: 'Rescored 2026-12-22: R = 3.0, the rubric anchor (one-command reproduction with pinned environment); earlier R values
+        of 2.5 or 3.5 were not distinguished by evidence. Value at conclusion was 2.5 (Code, uv.lock, public dataset, logs;
+        not run from a fresh clone, not bit-deterministic.)'
+      T: 'TRL 3: experimental proof of concept, no deployed kernel.'
+      A: 15x smaller weights at -0.7 pp is useful for on-device CNNs; real speed unmeasured and method already known.
+      C: 1.58-bit models are very active.
+    search_queries:
+    - ternary weight networks training from scratch vs full precision CIFAR-10 TWN TTQ BitNet b1.58 straight-through estimator
+      comparison
+    - BitNet b1.58 ternary quantization-aware training small models vs fp16 baseline gap matched parameters study
+authors:
+- family-names: Gomes de Barros
+  given-names: Vinicius
+  orcid: https://orcid.org/0009-0008-5124-9603
+version: 1.0.0
+license:
+  code: MIT
+  text: CC-BY-4.0
+keywords:
+- ternary weights
+- straight-through estimator
+- TWN
+- BitNet b1.58 absmean quantization
+- negative results
+- reproducibility
+abstract: Ternary-weight networks trained from scratch are reported to approach full-precision accuracy, mostly with the authors'
+  own tuning or at large scale. We train a small CIFAR-10 CNN with ternary weights in all but the first and last layers, using
+  TWN or BitNet-b1.58-style absmean quantization with a straight-through estimator, and compare it with full precision under
+  equal tuning (12 trials), 10 seeds and pre-registered tests. Both ternary variants lose about 0.7 pp (88.96% and 88.92%
+  vs 89.64%), equivalent within ±1 pp, at roughly 15× less weight storage. A 1.5× wider ternary network reaches 90.15% (+0.5
+  pp) with 7× less storage. We measure accuracy and storage only, not speed.

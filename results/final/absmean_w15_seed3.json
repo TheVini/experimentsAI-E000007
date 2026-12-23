@@ -1,0 +1,13 @@
+{
+ "arm": "absmean_w15",
+ "seed": 3,
+ "cfg": {
+  "lr": 0.008292776469965502,
+  "weight_decay": 0.033459444241770164,
+  "head_init_mult": 0.272985345782565
+ },
+ "acc": 89.98,
+ "train_seconds": 123.56833230699976,
+ "diverged": false,
+ "final_loss": 0.10926981270313263
+}

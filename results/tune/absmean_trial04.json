@@ -1,0 +1,13 @@
+{
+ "arm": "absmean",
+ "trial": 4,
+ "cfg": {
+  "lr": 0.006129329207095639,
+  "weight_decay": 0.013227833923976102,
+  "head_init_mult": 2.0576893445093276
+ },
+ "acc": 85.56,
+ "train_seconds": 30.27053860000001,
+ "diverged": false,
+ "final_loss": 0.33942288160324097
+}

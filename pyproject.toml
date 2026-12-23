@@ -1,0 +1,16 @@
+[project]
+name = "e007-ternary-weights"
+version = "0.1.0"
+description = "ExperimentsAI E000007: ternary-weight training from scratch vs full precision on CIFAR-10"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "torch",
+    "torchvision",
+    "numpy",
+    "scipy",
+    "pyyaml",
+    "matplotlib",
+]
+
+[tool.uv]
+package = false

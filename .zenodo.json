@@ -1,0 +1,22 @@
+{
+  "title": "E000007: Ternary-weight training from scratch vs full precision on CIFAR-10",
+  "upload_type": "dataset",
+  "description": "Ternary-weight networks trained from scratch are reported to approach full-precision accuracy, mostly with the authors' own tuning or at large scale. We train a small CIFAR-10 CNN with ternary weights in all but the first and last layers, using TWN or BitNet-b1.58-style absmean quantization with a straight-through estimator, and compare it with full precision under equal tuning (12 trials), 10 seeds and pre-registered tests. Both ternary variants lose about 0.7 pp (88.96% and 88.92% vs 89.64%), equivalent within ±1 pp, at roughly 15× less weight storage. A 1.5× wider ternary network reaches 90.15% (+0.5 pp) with 7× less storage. We measure accuracy and storage only, not speed. Code in this record is released under the MIT License; text and results under CC BY 4.0.",
+  "creators": [
+    {
+      "name": "Gomes de Barros, Vinicius",
+      "orcid": "0009-0008-5124-9603"
+    }
+  ],
+  "keywords": [
+    "ternary weights",
+    "straight-through estimator",
+    "TWN",
+    "BitNet b1.58 absmean quantization",
+    "negative results",
+    "reproducibility"
+  ],
+  "license": "cc-by-4.0",
+  "version": "1.0.0",
+  "publication_date": "2026-12-20"
+}

@@ -1,0 +1,17 @@
+# Hyperparameter search space, identical for every arm (equal tuning budget).
+# Trial i of every arm uses the SAME sampled values (sampler seeded by `sampler_seed`).
+sampler_seed: 20261219
+n_trials: 12
+epochs_tune: 15          # 45k train / 5k validation split, one training seed (1000)
+epochs_final: 30         # full 50k train, evaluated on the 10k test set at the last epoch
+tune_seed: 1000
+batch_size: 256
+lr:            {dist: loguniform, low: 3.0e-4, high: 1.0e-2}
+weight_decay:  {dist: loguniform, low: 1.0e-5, high: 1.0e-1}
+head_init_mult: {dist: loguniform, low: 0.1,    high: 3.0}
+final_seeds: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+arms:
+  fp:           "full-precision weights (baseline)"
+  twn:          "ternary weights, TWN quantizer (threshold 0.7*mean|w|, learned-free scale = mean of kept |w|), STE"
+  absmean:      "ternary weights, BitNet b1.58 absmean quantizer, STE (main treatment)"
+  absmean_w15:  "ablation A1: absmean ternary with every layer 1.5x wider"
