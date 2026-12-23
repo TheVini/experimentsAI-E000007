@@ -6,11 +6,18 @@ authors:
   - family-names: "Gomes de Barros"
     given-names: "Vinicius"
     orcid: "https://orcid.org/0009-0008-5124-9603"
+doi: "10.5281/zenodo.25572970"
 version: "1.0.0"
 date-released: "2026-12-20"
 license: CC-BY-4.0
 repository-code: "https://github.com/TheVini/experimentsAI-E000007"
-doi: "10.5281/zenodo.25572970"
+identifiers:
+  - type: url
+    value: "https://huggingface.co/datasets/Vigomba/experimentsAI-E000007"
+    description: "Hugging Face dataset with the raw results of this experiment"
+  - type: url
+    value: "https://huggingface.co/spaces/Vigomba/experimentsAI"
+    description: "Hugging Face Space listing all published experiments"
 abstract: "Ternary-weight networks trained from scratch are reported to approach full-precision accuracy, mostly with the authors' own tuning or at large scale. We train a small CIFAR-10 CNN with ternary weights in all but the first and last layers, using TWN or BitNet-b1.58-style absmean quantization with a straight-through estimator, and compare it with full precision under equal tuning (12 trials), 10 seeds and pre-registered tests. Both ternary variants lose about 0.7 pp (88.96% and 88.92% vs 89.64%), equivalent within ±1 pp, at roughly 15× less weight storage. A 1.5× wider ternary network reaches 90.15% (+0.5 pp) with 7× less storage. We measure accuracy and storage only, not speed."
 keywords:
   - "ternary weights"
